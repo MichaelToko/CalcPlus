@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">CalcPlus</string>
+    <string name="erreur_division_par_zero">Division par zéro impossible</string>
+    <string name="erreur_saisie_vide">Rien à calculer</string>
+    <string name="erreur_saisie_incomplete">Saisie incomplète</string>
+    <string name="erreur_operateur_double">Deux opérateurs de suite</string>
+    <string name="erreur_nombre_invalide">Nombre invalide</string>
+    <string name="touche_effacer">Effacer le dernier caractère</string>
+    <string name="touche_historique">Historique</string>
 </resources>

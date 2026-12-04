@@ -1,10 +1,12 @@
 package com.example.calcplus.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -14,7 +16,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.material3.Icon
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calcplus.ui.theme.CalcPlusTheme
@@ -26,7 +30,9 @@ fun CalcKey(
     label: String,
     kind: KeyKind,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    @DrawableRes iconRes: Int? = null,
+    contentDescription: String? = null
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -50,7 +56,15 @@ fun CalcKey(
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(containerColor = fond, contentColor = texte)
     ) {
-        Text(text = label, fontSize = 26.sp)
+        if (iconRes != null) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(28.dp)
+            )
+        } else {
+            Text(text = label, fontSize = 26.sp)
+        }
     }
 }
 
