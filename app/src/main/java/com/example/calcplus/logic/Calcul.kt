@@ -64,7 +64,7 @@ fun operationDepuisSymbole(c: Char): Operation? {
     return calculer(a, operation, b)
 }*/
 fun evaluer(expression: String): ResultatCalcul {
-    val brut = expression.replace(" ", "").replace(",", ".")
+    val brut = expression.replace(" ", "").replace(",", ".").replace("−", "-")
     if (brut.isEmpty()) return ResultatCalcul.SaisieVide
     // astuce : « -5+3 » devient « 0-5+3 », ce qui donne le même résultat
     val texte = if (brut.startsWith("-")) "0$brut" else brut
