@@ -17,4 +17,11 @@
     <string name="montant_invalide">Montant invalide</string>
     <string name="taux_format">1 %1$s = %2$s FCFA</string>
     <string name="taux_note">Taux fixe intégré à l’application, 100 % hors ligne</string>
+    <string name="nav_calculatrice">Calculatrice</string>
+    <string name="nav_convertisseur">Convertisseur</string>
+    <string name="historique_titre">Historique</string>
+    <string name="historique_tout_effacer">Tout effacer</string>
+    <string name="historique_vide">Aucun calcul pour le moment</string>
+    <string name="historique_astuce">Touchez une entrée pour réutiliser son résultat</string>
+    <string name="historique_supprimer">Supprimer cette entrée</string>
 </resources>

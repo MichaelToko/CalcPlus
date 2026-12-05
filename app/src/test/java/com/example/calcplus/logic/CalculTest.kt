@@ -141,6 +141,16 @@ class CalculTest {
         assertEquals(ResultatCalcul.OperateurDouble, evaluer("5 - - 3"))
     }
 
+    private fun valeurDe(resultat: ResultatCalcul): BigDecimal {
+        assertTrue(resultat is ResultatCalcul.Succes)
+        return (resultat as ResultatCalcul.Succes).valeur
+    }
+
+    @Test
+    fun evaluer_moinsTypographiqueInitial_moinsCinqPlusCinq_donneZero() {
+        assertEquals(0, valeurDe(evaluer("−5+5")).compareTo(BigDecimal("0")))
+    }
+
     @Test
     fun evaluer_nombresInvalides() {
         assertEquals(ResultatCalcul.NombreInvalide, evaluer("5.2.3 + 4"))

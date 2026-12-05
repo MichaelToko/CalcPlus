@@ -11,6 +11,7 @@ import com.example.calcplus.R
 
 @Composable
 fun CalculatorScreen(
+    onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: CalculatorViewModel = viewModel()
 ) {
@@ -20,11 +21,16 @@ fun CalculatorScreen(
         expression = etat.ligneHaute,
         result = etat.ligneBasse,
         errorMessage = etat.erreur?.let { stringResource(messageErreur(it)) },
-        onKeyClick = { touche -> toEvent(touche)?.let { viewModel.onEvent(it) } },
+        onKeyClick = { touche ->
+            if (touche == "H") {
+                onOpenHistory()
+            } else {
+                toEvent(touche)?.let { viewModel.onEvent(it) }
+            }
+        },
         modifier = modifier
     )
 }
-
 fun toEvent(touche: String): CalculatorEvent? {
     return when (touche) {
         "AC" -> CalculatorEvent.ToutEffacer

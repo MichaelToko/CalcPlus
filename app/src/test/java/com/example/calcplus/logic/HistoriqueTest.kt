@@ -1,7 +1,5 @@
-package com.example.calcplus
+package com.example.calcplus.logic
 
-import com.example.calcplus.logic.Historique
-import com.example.calcplus.logic.formater
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -42,6 +40,7 @@ class HistoriqueTest {
     fun trouver_identifiantInexistant_renvoieNull() {
         assertNull(Historique().trouver(42))
     }
+
     @Test
     fun supprimer_premiereEntree_neLaisseQueLaSeconde() {
         val h = Historique()
@@ -50,6 +49,7 @@ class HistoriqueTest {
             .supprimer(1)
         assertEquals(listOf("2×4"), h.entrees.map { it.expression })
     }
+
     @Test
     fun effacerTout_viderPuisAjouter_neReutilisePasLesIdentifiants() {
         val h = Historique()
@@ -59,6 +59,7 @@ class HistoriqueTest {
             .ajouter("3+3", BigDecimal("6"))
         assertEquals(3L, h.entrees.first().id)
     }
+
     @Test
     fun trouver_identifiantExistant_renvoieLaBonneEntree() {
         val h = Historique()

@@ -2,6 +2,7 @@ package com.example.calcplus.ui.calculator
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.math.BigDecimal
@@ -238,5 +239,144 @@ class CalculatorViewModelTest {
         val state = viewModel.uiState.value
         assertEquals(ErreurCalcul.SAISIE_INCOMPLETE, state.erreur)
         assertNull(state.resultat)
+    }
+
+    @Test
+    fun reutiliserEntree_metLeResultatDansLaSaisie() {
+        viewModel.onEvent(CalculatorEvent.Chiffre("1"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("2"))
+        viewModel.onEvent(CalculatorEvent.Operateur("+"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("3"))
+        viewModel.onEvent(CalculatorEvent.Egal)
+
+        val id = viewModel.uiState.value.historique.entrees.first().id
+        viewModel.onEvent(CalculatorEvent.ReutiliserEntree(id))
+
+        assertEquals("15", viewModel.uiState.value.saisie)
+        assertNull(viewModel.uiState.value.resultat)
+    }
+
+    @Test
+    fun supprimerEntree_retireLEntreeVisee() {
+        viewModel.onEvent(CalculatorEvent.Chiffre("1"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("2"))
+        viewModel.onEvent(CalculatorEvent.Operateur("+"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("3"))
+        viewModel.onEvent(CalculatorEvent.Egal)
+
+        viewModel.onEvent(CalculatorEvent.Chiffre("5"))
+        viewModel.onEvent(CalculatorEvent.Operateur("×"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("4"))
+        viewModel.onEvent(CalculatorEvent.Egal)
+
+        val entrees = viewModel.uiState.value.historique.entrees
+        assertEquals(2, entrees.size)
+        val premierId = entrees.first().id
+        val secondId = entrees.last().id
+
+        viewModel.onEvent(CalculatorEvent.SupprimerEntree(premierId))
+
+        val entreesRestantes = viewModel.uiState.value.historique.entrees
+        assertEquals(1, entreesRestantes.size)
+        assertEquals(secondId, entreesRestantes.first().id)
+    }
+
+    @Test
+    fun viderHistorique_laisseLHistoriqueVide() {
+        viewModel.onEvent(CalculatorEvent.Chiffre("8"))
+        viewModel.onEvent(CalculatorEvent.Operateur("+"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("2"))
+        viewModel.onEvent(CalculatorEvent.Egal)
+
+        assertEquals(1, viewModel.uiState.value.historique.entrees.size)
+
+        viewModel.onEvent(CalculatorEvent.ViderHistorique)
+
+        assertTrue(viewModel.uiState.value.historique.entrees.isEmpty())
+    }
+
+    @Test
+    fun reutiliserEntree_avecIdentifiantInexistant_neChangePasLaSaisie() {
+        viewModel.onEvent(CalculatorEvent.Chiffre("4"))
+        viewModel.onEvent(CalculatorEvent.Chiffre("2"))
+
+        viewModel.onEvent(CalculatorEvent.ReutiliserEntree(99L))
+
+        assertEquals("42", viewModel.uiState.value.saisie)
+    }
+
+    private fun CalculatorViewModel.envoyer(vararg evenements: CalculatorEvent) {
+        evenements.forEach { onEvent(it) }
+    }
+
+    @Test
+    fun moinsEnPremier_estAccepte() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(CalculatorEvent.Operateur("−"), CalculatorEvent.Chiffre("5"))
+        assertEquals("−5", vm.uiState.value.saisie)
+    }
+
+    @Test
+    fun moinsCinqPlusCinq_egal_donneZero() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(
+            CalculatorEvent.Operateur("−"), CalculatorEvent.Chiffre("5"),
+            CalculatorEvent.Operateur("+"), CalculatorEvent.Chiffre("5"),
+            CalculatorEvent.Egal
+        )
+        assertEquals("0", vm.uiState.value.resultat)
+    }
+
+    @Test
+    fun moinsCinqMoinsTrois_egal_donneMoinsHuit() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(
+            CalculatorEvent.Operateur("−"), CalculatorEvent.Chiffre("5"),
+            CalculatorEvent.Operateur("−"), CalculatorEvent.Chiffre("3"),
+            CalculatorEvent.Egal
+        )
+        assertEquals("-8", vm.uiState.value.resultat)
+    }
+
+    @Test
+    fun moinsCinqFoisTrois_egal_donneMoinsQuinze() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(
+            CalculatorEvent.Operateur("−"), CalculatorEvent.Chiffre("5"),
+            CalculatorEvent.Operateur("×"), CalculatorEvent.Chiffre("3"),
+            CalculatorEvent.Egal
+        )
+        assertEquals("-15", vm.uiState.value.resultat)
+    }
+
+    @Test
+    fun plusEnPremier_estIgnore() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(CalculatorEvent.Operateur("+"), CalculatorEvent.Operateur("×"))
+        assertEquals("", vm.uiState.value.saisie)
+    }
+
+    @Test
+    fun moinsSeul_ignoreLesAutresOperateurs() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(
+            CalculatorEvent.Operateur("−"), CalculatorEvent.Operateur("+"),
+            CalculatorEvent.Operateur("×"), CalculatorEvent.Operateur("−")
+        )
+        assertEquals("−", vm.uiState.value.saisie)
+    }
+
+    @Test
+    fun moinsSeul_egal_donneSaisieIncomplete() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(CalculatorEvent.Operateur("−"), CalculatorEvent.Egal)
+        assertEquals(ErreurCalcul.SAISIE_INCOMPLETE, vm.uiState.value.erreur)
+    }
+
+    @Test
+    fun moinsSeul_effacer_viderLaSaisie() {
+        val vm = CalculatorViewModel()
+        vm.envoyer(CalculatorEvent.Operateur("−"), CalculatorEvent.Effacer)
+        assertEquals("", vm.uiState.value.saisie)
     }
 }

@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calcplus.R
 import com.example.calcplus.logic.Devise
+import com.example.calcplus.ui.components.AutoFitText
 import com.example.calcplus.ui.components.CurrencyChip
 import com.example.calcplus.ui.theme.CalcPlusTheme
 
@@ -98,11 +99,12 @@ fun ConverterContent(
                 modifier = Modifier.padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
+                AutoFitText(
                     text = etat.resultat ?: "—",
-                    modifier = Modifier.weight(1f),
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.SemiBold
+                    maxFontSize = 40.sp,
+                    minFontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f)
                 )
                 Text(
                     text = etat.deviseArrivee.name,

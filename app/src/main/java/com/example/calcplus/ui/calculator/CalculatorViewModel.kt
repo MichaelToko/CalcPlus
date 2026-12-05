@@ -23,6 +23,9 @@ class CalculatorViewModel : ViewModel() {
                 CalculatorEvent.Effacer -> effacer(etat)
                 CalculatorEvent.ToutEffacer -> CalculatorUiState(historique = etat.historique)
                 CalculatorEvent.Egal -> valider(etat)
+                is CalculatorEvent.SupprimerEntree -> etat.copy(historique = etat.historique.supprimer(event.id))
+                CalculatorEvent.ViderHistorique -> etat.copy(historique = etat.historique.effacerTout())
+                is CalculatorEvent.ReutiliserEntree -> reutiliser(etat, event.id)
             }
         }
     }
@@ -37,7 +40,12 @@ private fun ajouterChiffre(etat: CalculatorUiState, chiffre: String): Calculator
 
 private fun ajouterOperateur(etat: CalculatorUiState, symbole: String): CalculatorUiState {
     val base = etat.resultat ?: etat.saisie
-    if (base.isEmpty()) return etat
+    if (base.isEmpty()) {
+        // Seul « − » peut commencer une saisie (nombre négatif)
+        return if (symbole == "−") etat.copy(saisie = "−", resultat = null, erreur = null) else etat
+    }
+    // Un « − » seul attend un chiffre : on ignore tout autre opérateur
+    if (base == "−") return etat
     val sansOperateurFinal = if (base.last() in OPERATEURS) base.dropLast(1) else base
     return etat.copy(saisie = sansOperateurFinal + symbole, resultat = null, erreur = null)
 }
@@ -68,4 +76,9 @@ private fun valider(etat: CalculatorUiState): CalculatorUiState {
         ResultatCalcul.OperateurDouble -> etat.copy(erreur = ErreurCalcul.OPERATEUR_DOUBLE)
         ResultatCalcul.NombreInvalide -> etat.copy(erreur = ErreurCalcul.NOMBRE_INVALIDE)
     }
+}
+
+private fun reutiliser(etat: CalculatorUiState, id: Long): CalculatorUiState {
+    val entree = etat.historique.trouver(id) ?: return etat
+    return CalculatorUiState(saisie = formater(entree.resultat), historique = etat.historique)
 }

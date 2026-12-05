@@ -23,4 +23,7 @@ sealed interface CalculatorEvent {
     data object Effacer : CalculatorEvent
     data object ToutEffacer : CalculatorEvent
     data object Egal : CalculatorEvent
+    data class SupprimerEntree(val id: Long) : CalculatorEvent
+    data object ViderHistorique : CalculatorEvent
+    data class ReutiliserEntree(val id: Long) : CalculatorEvent
 }

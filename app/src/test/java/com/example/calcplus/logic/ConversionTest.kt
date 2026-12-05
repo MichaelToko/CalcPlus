@@ -1,13 +1,9 @@
-package com.example.calcplus
+package com.example.calcplus.logic
 
-import com.example.calcplus.logic.Devise
-import com.example.calcplus.logic.convertirDevise
-import com.example.calcplus.logic.formaterDevise
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
-
 
 class ConversionTest {
 
@@ -47,6 +43,7 @@ class ConversionTest {
         val ecart = retour.subtract(BigDecimal("100000")).abs()
         assertTrue(ecart <= BigDecimal.ONE)
     }
+
     @Test
     fun formaterDevise_euros_gardeDeuxDecimales() {
         assertEquals("150,00", formaterDevise(BigDecimal("150"), Devise.EUR))

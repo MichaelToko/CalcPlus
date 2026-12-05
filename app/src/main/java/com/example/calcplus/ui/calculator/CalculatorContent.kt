@@ -17,10 +17,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calcplus.R
+import com.example.calcplus.ui.components.AutoFitText
 import com.example.calcplus.ui.components.CalcKey
 import com.example.calcplus.ui.components.KeyKind
 import com.example.calcplus.ui.theme.CalcPlusTheme
@@ -83,12 +85,22 @@ fun CalculatorContent(
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.End
         ) {
-            Text(
+            AutoFitText(
                 text = expression,
-                fontSize = 22.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                maxFontSize = 22.sp,
+                minFontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.End
             )
-            Text(text = result, fontSize = 64.sp, fontWeight = FontWeight.SemiBold)
+            AutoFitText(
+                text = result,
+                maxFontSize = 64.sp,
+                minFontSize = 24.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.End
+            )
             Text(
                 text = errorMessage ?: "",
                 fontSize = 14.sp,
