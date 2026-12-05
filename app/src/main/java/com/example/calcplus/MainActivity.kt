@@ -13,12 +13,13 @@ import androidx.compose.ui.Modifier
 //import androidx.compose.ui.tooling.preview.Preview
 //import com.example.calcplus.ui.calculator.CalculatorContent
 import com.example.calcplus.ui.calculator.CalculatorScreen
+import com.example.calcplus.ui.converter.ConverterScreen
 import com.example.calcplus.ui.theme.CalcPlusTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
+        /*setContent {
             CalcPlusTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     CalculatorScreen(modifier = Modifier.padding(innerPadding))
@@ -28,6 +29,13 @@ class MainActivity : ComponentActivity() {
                         onKeyClick = {},
                         modifier = Modifier.padding(innerPadding)
                     )*/
+                }
+            }
+        }*/
+        setContent {
+            CalcPlusTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    ConverterScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }

@@ -7,4 +7,14 @@
     <string name="erreur_nombre_invalide">Nombre invalide</string>
     <string name="touche_effacer">Effacer le dernier caractère</string>
     <string name="touche_historique">Historique</string>
+    <string name="convertisseur_titre">Convertisseur</string>
+    <string name="montant">Montant</string>
+    <string name="resultat">Résultat</string>
+    <string name="devise">Devise</string>
+    <string name="euro">Euro</string>
+    <string name="dollar">Dollar</string>
+    <string name="inverser">Inverser le sens</string>
+    <string name="montant_invalide">Montant invalide</string>
+    <string name="taux_format">1 %1$s = %2$s FCFA</string>
+    <string name="taux_note">Taux fixe intégré à l’application, 100 % hors ligne</string>
 </resources>
