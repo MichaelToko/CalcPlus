@@ -2,6 +2,7 @@ package com.example.calcplus
 
 import com.example.calcplus.logic.Devise
 import com.example.calcplus.logic.convertirDevise
+import com.example.calcplus.logic.formaterDevise
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -45,5 +46,24 @@ class ConversionTest {
         val retour = convertirDevise(enEur, Devise.EUR, Devise.FCFA)
         val ecart = retour.subtract(BigDecimal("100000")).abs()
         assertTrue(ecart <= BigDecimal.ONE)
+    }
+    @Test
+    fun formaterDevise_euros_gardeDeuxDecimales() {
+        assertEquals("150,00", formaterDevise(BigDecimal("150"), Devise.EUR))
+    }
+
+    @Test
+    fun formaterDevise_eur_arronditADeuxDecimales() {
+        assertEquals("152,45", formaterDevise(BigDecimal("152.449"), Devise.EUR))
+    }
+
+    @Test
+    fun formaterDevise_fcfa_arronditSansDecimale() {
+        assertEquals("656", formaterDevise(BigDecimal("655.957"), Devise.FCFA))
+    }
+
+    @Test
+    fun formaterDevise_usd_zeroAvecDeuxDecimales() {
+        assertEquals("0,00", formaterDevise(BigDecimal("0"), Devise.USD))
     }
 }

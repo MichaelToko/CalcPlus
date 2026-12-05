@@ -28,3 +28,9 @@ fun convertirDevise(montant: BigDecimal, de: Devise, vers: Devise): BigDecimal {
     val enFcfa = montant.multiply(valeurEnFcfa(de))
     return enFcfa.divide(valeurEnFcfa(vers), decimalesAffichees(vers), RoundingMode.HALF_UP)
 }
+fun formaterDevise(valeur: BigDecimal, devise: Devise): String {
+    return valeur
+        .setScale(decimalesAffichees(devise), RoundingMode.HALF_UP)
+        .toPlainString()
+        .replace('.', ',')
+}
